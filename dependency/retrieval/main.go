@@ -19,6 +19,7 @@ import (
 	"fmt"
 	"net/http"
 	"os"
+	"path"
 	"regexp"
 	"strconv"
 
@@ -53,7 +54,7 @@ var dependencies = []dependency{
 		id:         "appdynamics-java",
 		name:       "AppDynamics Java Agent",
 		purl:       "pkg:generic/appdynamics-java-agent",
-		root:       "https://download.run.pivotal.io/appdynamics",
+		root:       "https://java-buildpack.cloudfoundry.org/appdynamics",
 		cpeVendor:  "appdynamics",
 		cpeProduct: "java-agent",
 	},
@@ -61,7 +62,7 @@ var dependencies = []dependency{
 		id:         "appdynamics-php",
 		name:       "AppDynamics PHP Agent",
 		purl:       "pkg:generic/appdynamics-php-agent",
-		root:       "https://download.run.pivotal.io/appdynamics-php",
+		root:       "https://java-buildpack.cloudfoundry.org/appdynamics-php",
 		cpeVendor:  "appdynamics",
 		cpeProduct: "php-agent",
 		arch:       "amd64",
@@ -145,7 +146,8 @@ func getAllVersions(root string) (versionology.VersionFetcherArray, error) {
 			continue
 		}
 
-		candidate := version{version: v, build: m[4], uri: uri}
+		// The index still lists URIs on the retired download.run.pivotal.io host.
+		candidate := version{version: v, build: m[4], uri: fmt.Sprintf("%s/%s", root, path.Base(uri))}
 		if existing, ok := latest[versionString]; !ok || buildLess(existing.build, candidate.build) {
 			latest[versionString] = candidate
 		}

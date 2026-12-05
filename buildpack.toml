@@ -61,7 +61,7 @@ api = "0.7"
     purl = "pkg:generic/appdynamics-java-agent@26.7.0"
     sha256 = "b528cd5940cccdfc07fbe3750962c04c949cda06be839d91a268b10d1a733b4b"
     stacks = ["*"]
-    uri = "https://download.run.pivotal.io/appdynamics/appdynamics-26.7.0-38091.tar.gz"
+    uri = "https://java-buildpack.cloudfoundry.org/appdynamics/appdynamics-26.7.0-38091.tar.gz"
     version = "26.7.0"
 
     [[metadata.dependencies.licenses]]
@@ -75,7 +75,7 @@ api = "0.7"
     purl = "pkg:generic/appdynamics-java-agent@26.9.0"
     sha256 = "0bb3f7ec47a24a4422e6a82073c4e192cbdc60e92bc67ad23524d17732edac5f"
     stacks = ["*"]
-    uri = "https://download.run.pivotal.io/appdynamics/appdynamics-26.9.0-38323.tar.gz"
+    uri = "https://java-buildpack.cloudfoundry.org/appdynamics/appdynamics-26.9.0-38323.tar.gz"
     version = "26.9.0"
 
     [[metadata.dependencies.licenses]]
@@ -89,7 +89,7 @@ api = "0.7"
     purl = "pkg:generic/appdynamics-php-agent@25.5.0?arch=amd64"
     sha256 = "afa6a41f427788ae056b7699c99ded037e8f26f5c19ebeef59359535dedea85b"
     stacks = ["*"]
-    uri = "https://download.run.pivotal.io/appdynamics-php/appdynamics-25.5.0-1371.tar.bz2"
+    uri = "https://java-buildpack.cloudfoundry.org/appdynamics-php/appdynamics-25.5.0-1371.tar.bz2"
     version = "25.5.0"
 
     [[metadata.dependencies.licenses]]
