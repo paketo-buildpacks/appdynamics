@@ -50,6 +50,16 @@ func (d Detect) Detect(context libcnb.DetectContext) (libcnb.DetectResult, error
 			},
 			{
 				Provides: []libcnb.BuildPlanProvide{
+					{Name: "appdynamics-nodejs"},
+				},
+				Requires: []libcnb.BuildPlanRequire{
+					{Name: "appdynamics-nodejs"},
+					{Name: "node", Metadata: map[string]interface{}{"build": true}},
+					{Name: "node_modules"},
+				},
+			},
+			{
+				Provides: []libcnb.BuildPlanProvide{
 					{Name: "appdynamics-php"},
 				},
 				Requires: []libcnb.BuildPlanRequire{
