@@ -4,7 +4,7 @@ api = "0.7"
   description = "A Cloud Native Buildpack that contributes the AppDynamics Agent and configures it to connect to the service"
   homepage = "https://github.com/paketo-buildpacks/appdynamics"
   id = "paketo-buildpacks/appdynamics"
-  keywords = ["appdynamics", "agent", "apm", "java"]
+  keywords = ["appdynamics", "agent", "apm", "java", "nodejs"]
   name = "Paketo Buildpack for AppDynamics"
   sbom-formats = ["application/vnd.syft+json", "application/vnd.cyclonedx+json"]
   version = "{{.version}}"
@@ -82,6 +82,21 @@ api = "0.7"
       uri = "https://docs.appdynamics.com/display/PRO45/License+Entitlements+and+Restrictions"
 
   [[metadata.dependencies]]
+    cpe = "cpe:2.3:a:appdynamics:nodejs-agent:25.5.7:*:*:*:*:*:*:*"
+    id = "appdynamics-nodejs"
+    name = "AppDynamics NodeJS Agent"
+    purl = "pkg:generic/appdynamics-nodejs-agent@25.5.7"
+    sha256 = "99e61b5e7d45f89d8de3040e3f3f9876af0b9dcc87123aeccc472d68e619f394"
+    source = "https://registry.npmjs.org/appdynamics/-/appdynamics-25.5.7.tgz"
+    source-sha256 = "99e61b5e7d45f89d8de3040e3f3f9876af0b9dcc87123aeccc472d68e619f394"
+    stacks = ["*"]
+    uri = "https://registry.npmjs.org/appdynamics/-/appdynamics-25.5.7.tgz"
+    version = "25.5.7"
+
+    [[metadata.dependencies.licenses]]
+      uri = "https://docs.appdynamics.com/display/PRO45/License+Entitlements+and+Restrictions"
+
+  [[metadata.dependencies]]
     checksum = "sha256:afa6a41f427788ae056b7699c99ded037e8f26f5c19ebeef59359535dedea85b"
     cpe = "cpe:2.3:a:appdynamics:php-agent:25.5.0:*:*:*:*:*:*:*"
     id = "appdynamics-php"
@@ -98,6 +113,11 @@ api = "0.7"
   [[metadata.dependency-constraints]]
     constraint = "26.*"
     id = "appdynamics-java"
+    patches = 2
+
+  [[metadata.dependency-constraints]]
+    constraint = "25.*"
+    id = "appdynamics-nodejs"
     patches = 2
 
   [[metadata.dependency-constraints]]

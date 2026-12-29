@@ -19,6 +19,12 @@ The buildpack will do the following for Java applications:
 * Contribute external configuration if available
 * Transforms the contents of the binding secret to environment variables with the pattern `APPDYNAMICS_<KEY>=<VALUE>`
 
+The buildpack will do the following for Node.js applications:
+
+* Contributes a Node.js agent to a layer and configures `NODE_PATH` to use it
+* If the main module does not already require the `appdynamics` module, prepends the main module with `require('appdynamics');`
+* Transforms the contents of the binding secret to environment variables with the pattern `APPDYNAMICS_<KEY>=<VALUE>`
+
 The buildpack will do the following for PHP applications:
 
 * Contributes a PHP agent to a layer and configures `$PHP_INI_SCAN_DIR` to use it
@@ -45,7 +51,7 @@ The buildpack optionally accepts the following bindings:
 
 ## ARM64 Support
 
-This buildpack supports running on ARM64, however, not for all language families. Presently, it supports the Java Agent on ARM64.
+This buildpack supports running on ARM64 for the Java and Node.js agents. The Node.js agent downloads its architecture-specific native modules during the Node.js dependency installation.
 
 ## License
 
